@@ -204,27 +204,27 @@
                 {
                   "location": 0.03,
                   "derivative": 0.0,
-                  "value": 0.05
+                  "value": 0.08
                 },
                 {
                   "location": 0.3,
                   "derivative": 0.0,
-                  "value": 0.11
+                  "value": 0.18
                 },
                 {
                   "location": 0.55,
                   "derivative": 0.0,
-                  "value": 0.16
+                  "value": 0.26
                 },
                 {
                   "location": 0.8,
                   "derivative": 0.0,
-                  "value": 0.2
+                  "value": 0.33
                 },
                 {
                   "location": 1.0,
                   "derivative": 0.0,
-                  "value": 0.22
+                  "value": 0.38
                 }
               ]
             }
@@ -235,52 +235,6 @@
       "argument2": {
         "type": "minecraft:add",
         "argument1": {
-          "type": "minecraft:mul",
-          "argument1": {
-            "type": "minecraft:spline",
-            "spline": {
-              "coordinate": "minecraft:overworld/continents",
-              "points": [
-                {
-                  "location": -0.19,
-                  "derivative": 0.0,
-                  "value": 0.0
-                },
-                {
-                  "location": -0.11,
-                  "derivative": 0.0,
-                  "value": 0.35
-                },
-                {
-                  "location": 0.03,
-                  "derivative": 0.0,
-                  "value": 0.75
-                },
-                {
-                  "location": 0.3,
-                  "derivative": 0.0,
-                  "value": 1.0
-                },
-                {
-                  "location": 1.0,
-                  "derivative": 0.0,
-                  "value": 1.0
-                }
-              ]
-            }
-          },
-          "argument2": {
-            "type": "minecraft:mul",
-            "argument1": 0.3,
-            "argument2": {
-              "type": "minecraft:noise",
-              "noise": "alpine_reach:range_variation",
-              "xz_scale": 0.055,
-              "y_scale": 0.0
-            }
-          }
-        },
-        "argument2": {
           "type": "minecraft:add",
           "argument1": {
             "type": "minecraft:mul",
@@ -319,60 +273,127 @@
             },
             "argument2": {
               "type": "minecraft:mul",
-              "argument1": 0.16,
+              "argument1": 0.22,
               "argument2": {
                 "type": "minecraft:noise",
-                "noise": "alpine_reach:ridge_detail",
-                "xz_scale": 0.16,
+                "noise": "alpine_reach:range_variation",
+                "xz_scale": 0.055,
                 "y_scale": 0.0
               }
             }
           },
           "argument2": {
-            "type": "minecraft:mul",
+            "type": "minecraft:add",
             "argument1": {
-              "type": "minecraft:spline",
-              "spline": {
-                "coordinate": "minecraft:overworld/continents",
-                "points": [
-                  {
-                    "location": -0.19,
-                    "derivative": 0.0,
-                    "value": 0.0
-                  },
-                  {
-                    "location": -0.11,
-                    "derivative": 0.0,
-                    "value": 0.35
-                  },
-                  {
-                    "location": 0.03,
-                    "derivative": 0.0,
-                    "value": 0.75
-                  },
-                  {
-                    "location": 0.3,
-                    "derivative": 0.0,
-                    "value": 1.0
-                  },
-                  {
-                    "location": 1.0,
-                    "derivative": 0.0,
-                    "value": 1.0
-                  }
-                ]
+              "type": "minecraft:mul",
+              "argument1": {
+                "type": "minecraft:spline",
+                "spline": {
+                  "coordinate": "minecraft:overworld/continents",
+                  "points": [
+                    {
+                      "location": -0.19,
+                      "derivative": 0.0,
+                      "value": 0.0
+                    },
+                    {
+                      "location": -0.11,
+                      "derivative": 0.0,
+                      "value": 0.35
+                    },
+                    {
+                      "location": 0.03,
+                      "derivative": 0.0,
+                      "value": 0.75
+                    },
+                    {
+                      "location": 0.3,
+                      "derivative": 0.0,
+                      "value": 1.0
+                    },
+                    {
+                      "location": 1.0,
+                      "derivative": 0.0,
+                      "value": 1.0
+                    }
+                  ]
+                }
+              },
+              "argument2": {
+                "type": "minecraft:mul",
+                "argument1": 0.09,
+                "argument2": {
+                  "type": "minecraft:noise",
+                  "noise": "alpine_reach:ridge_detail",
+                  "xz_scale": 0.16,
+                  "y_scale": 0.0
+                }
               }
             },
             "argument2": {
               "type": "minecraft:mul",
-              "argument1": 0.12,
+              "argument1": {
+                "type": "minecraft:spline",
+                "spline": {
+                  "coordinate": "minecraft:overworld/continents",
+                  "points": [
+                    {
+                      "location": -0.19,
+                      "derivative": 0.0,
+                      "value": 0.0
+                    },
+                    {
+                      "location": -0.11,
+                      "derivative": 0.0,
+                      "value": 0.35
+                    },
+                    {
+                      "location": 0.03,
+                      "derivative": 0.0,
+                      "value": 0.75
+                    },
+                    {
+                      "location": 0.3,
+                      "derivative": 0.0,
+                      "value": 1.0
+                    },
+                    {
+                      "location": 1.0,
+                      "derivative": 0.0,
+                      "value": 1.0
+                    }
+                  ]
+                }
+              },
               "argument2": {
-                "type": "minecraft:noise",
-                "noise": "alpine_reach:terrain_detail",
-                "xz_scale": 0.45,
-                "y_scale": 0.0
+                "type": "minecraft:mul",
+                "argument1": 0.06,
+                "argument2": {
+                  "type": "minecraft:noise",
+                  "noise": "alpine_reach:terrain_detail",
+                  "xz_scale": 0.45,
+                  "y_scale": 0.0
+                }
               }
             }
+          }
+        },
+        "argument2": {
+          "type": "minecraft:add",
+          "argument1": {
+            "type": "minecraft:mul",
+            "argument1": 0.18,
+            "argument2": {
+              "type": "minecraft:noise",
+              "noise": "alpine_reach:range_variation",
+              "xz_scale": 0.02,
+              "y_scale": 0.0
+            }
+          },
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": 0.08,
+            "argument2": "minecraft:overworld/ridges"
           }
         }
       }

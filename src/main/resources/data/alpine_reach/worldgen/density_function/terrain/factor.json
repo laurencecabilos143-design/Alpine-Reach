@@ -10,37 +10,37 @@
           {
             "location": -1.1,
             "derivative": 0.0,
-            "value": 3.5
+            "value": 2.6
           },
           {
             "location": -0.18,
             "derivative": 0.0,
-            "value": 3.5
+            "value": 2.6
           },
           {
             "location": 0.03,
             "derivative": 0.0,
-            "value": 4.5
+            "value": 3.2
           },
           {
             "location": 0.3,
             "derivative": 0.0,
-            "value": 5.2
+            "value": 3.8
           },
           {
             "location": 0.55,
             "derivative": 0.0,
-            "value": 5.8
+            "value": 4.4
           },
           {
             "location": 0.8,
             "derivative": 0.0,
-            "value": 6.4
+            "value": 5.0
           },
           {
             "location": 1.0,
             "derivative": 0.0,
-            "value": 7.0
+            "value": 5.6
           }
         ]
       }
