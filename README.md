@@ -32,29 +32,31 @@ source archive.
   - configurable trunk/foliage state providers.
 - Two configured tree species (`alpine_spruce`, `alpine_pine`) and seven placed-tree
   variants for sparse, meadow, river, common, tall, and dense forest placement.
-- A custom overworld noise-settings resource with:
-  - amplified-style mountain density shaping,
-  - custom surface rules for grass, dirt, coarse dirt, gravel, stone, and high-altitude
-    snow,
-  - custom spawn-target and sea-level configuration.
+- A custom overworld noise-settings resource with an authored density router:
+  - a continentalness x erosion offset spline for mountain massing,
+  - folded-ridge shaping plus low-frequency range and mid-frequency terrain detail noise,
+  - continent-dependent factor and jaggedness for steep alpine slopes,
+  - a custom river-carve density function driven by a warped 2D river-path noise,
+  - custom surface rules for grass, dirt, coarse dirt, gravel, stone on steep/high
+    ground, and high-altitude snow.
 - A server smoke test that generated a world from `level-type=alpine_reach:alpine_reach`
-  and confirmed all five custom biomes and custom spruce logs/leaves in the saved region
-  files.
+  and confirmed all five custom biomes, custom spruce/pine trees, varied terrain heights,
+  steep slopes, and water blocks in the saved region files.
 
 ## What is not implemented yet
 
-This is the first playable foundation, not a finished world-generation overhaul.
+This is the second playable foundation, not a finished world-generation overhaul.
 
-- Terrain shaping currently reuses the vanilla amplified density router inside a custom
-  noise-settings resource. A fully authored mountain/valley/river density router is the
-  next milestone.
-- Rivers are represented by the `river_valley` biome band but are not yet carved by a
-  dedicated river noise or carver.
-- Biome distribution is currently a simple continentalness-band approximation. It will be
+- River carving is data-driven and follows a noise path. Water is only present where the
+  carved riverbed falls below sea level (y=63); high-altitude river sections are dry
+  channels. Waterfalls and elevated river water are not implemented yet.
+- River width and depth are tuned for the current seed set but still need broader
+  seed-by-seed balancing and visual review in a Minecraft client.
+- Biome distribution is currently a continentalness-band approximation. It will be
   replaced with a richer multi-noise climate table.
-- No client UI screenshot test has been run in this headless environment. The world preset
-  tag and language key are present; the preset is exercised through the dedicated-server
-  `level-type` path.
+- No client UI screenshot test has been run in this headless environment. Validation used
+  dedicated-server generation, NBT/heightmap analysis, and `/locate biome`; no client
+  screenshots are claimed.
 - No structures, vegetation models, or datapack-driven config options are included yet.
 
 ## Project layout
@@ -75,6 +77,8 @@ src/main/resources/
     biome/                          five custom biomes
     configured_feature/             alpine_spruce, alpine_pine
     placed_feature/                 tree placement variants
+    density_function/terrain/       offset, factor, jaggedness, depth, river carve
+    noise/                          range, ridge, terrain detail, river path/width/warp
     noise_settings/alpine_reach.json
     world_preset/alpine_reach.json
   data/minecraft/tags/worldgen/world_preset/normal.json
@@ -112,6 +116,20 @@ Useful in-game checks:
 /locate biome alpine_reach:alpine_meadow
 /locate biome alpine_reach:river_valley
 ```
+
+## Milestone 2 terrain validation
+
+The current density router was exercised on a dedicated server with seed
+`alpine-reach-m2-001` (level `alpine_m2_seed1p`):
+
+- `/locate biome` found all five biomes within the generated area.
+- Parsed `Heightmaps.WORLD_SURFACE` from the saved region files showed a height range of
+  roughly 92 to 276 blocks, with steep-slope samples and high-altitude stone/snow surfaces.
+- Parsed block-state palettes confirmed grass, dirt, coarse dirt, gravel, stone, snow,
+  spruce logs, spruce leaves, and water blocks in the generated chunks.
+- A rendered heightmap from the same data was used to inspect mountain, valley, cliff, and
+  river-corridor placement. This is server-side analysis only; no Minecraft client
+  screenshots were captured in this headless environment.
 
 ## Design notes
 

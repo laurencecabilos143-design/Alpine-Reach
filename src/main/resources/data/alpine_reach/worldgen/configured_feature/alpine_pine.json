@@ -35,6 +35,19 @@
         "max_inclusive": 5
       }
     },
-    "branches": 4
+    "branches": 5,
+    "trunk_thickness": {
+      "type": "minecraft:uniform",
+      "value": {
+        "min_inclusive": 1,
+        "max_inclusive": 2
+      }
+    },
+    "branch_start": 0.42,
+    "droop": 0.15,
+    "canopy_layers": 4,
+    "tier_spacing": 3,
+    "min_y": 60,
+    "max_y": 160
   }
 }

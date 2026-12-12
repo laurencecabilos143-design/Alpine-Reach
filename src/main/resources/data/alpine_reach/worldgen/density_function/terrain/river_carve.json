@@ -1,0 +1,114 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:cache_2d",
+    "argument": {
+      "type": "minecraft:mul",
+      "argument1": {
+        "type": "minecraft:mul",
+        "argument1": {
+          "type": "minecraft:range_choice",
+          "input": "minecraft:overworld/continents",
+          "min_inclusive": -0.19,
+          "max_exclusive": 2.0,
+          "when_in_range": 1.0,
+          "when_out_of_range": 0.0
+        },
+        "argument2": {
+          "type": "minecraft:range_choice",
+          "input": "alpine_reach:terrain/offset",
+          "min_inclusive": -10.0,
+          "max_exclusive": 0.5,
+          "when_in_range": 1.0,
+          "when_out_of_range": 0.0
+        }
+      },
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": {
+          "type": "minecraft:y_clamped_gradient",
+          "from_y": 50.0,
+          "to_y": 130.0,
+          "from_value": 1.0,
+          "to_value": 0.0
+        },
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": 1.8,
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": {
+              "type": "minecraft:add",
+              "argument1": 1.0,
+              "argument2": {
+                "type": "minecraft:mul",
+                "argument1": 0.2,
+                "argument2": {
+                  "type": "minecraft:noise",
+                  "noise": "alpine_reach:river_width",
+                  "xz_scale": 0.08,
+                  "y_scale": 0.0
+                }
+              }
+            },
+            "argument2": {
+              "type": "minecraft:square",
+              "argument": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:add",
+                  "argument1": 1.0,
+                  "argument2": {
+                    "type": "minecraft:mul",
+                    "argument1": -32.0,
+                    "argument2": {
+                      "type": "minecraft:mul",
+                      "argument1": {
+                        "type": "minecraft:abs",
+                        "argument": {
+                          "type": "minecraft:add",
+                          "argument1": {
+                            "type": "minecraft:noise",
+                            "noise": "alpine_reach:river_path",
+                            "xz_scale": 0.25,
+                            "y_scale": 0.0
+                          },
+                          "argument2": {
+                            "type": "minecraft:mul",
+                            "argument1": 0.5,
+                            "argument2": {
+                              "type": "minecraft:noise",
+                              "noise": "alpine_reach:river_warp",
+                              "xz_scale": 0.15,
+                              "y_scale": 0.0
+                            }
+                          }
+                        }
+                      },
+                      "argument2": {
+                        "type": "minecraft:add",
+                        "argument1": 1.0,
+                        "argument2": {
+                          "type": "minecraft:mul",
+                          "argument1": 0.15,
+                          "argument2": {
+                            "type": "minecraft:noise",
+                            "noise": "alpine_reach:river_width",
+                            "xz_scale": 0.08,
+                            "y_scale": 0.0
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
